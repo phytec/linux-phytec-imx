@@ -1521,6 +1521,7 @@ imx95-phyflex-libra-rdk-neoisp-dtbs := imx95-phyflex-libra-rdk.dtb \
 imx95-phyflex-libra-rdk-peb-av-10-dtbs += imx95-phyflex-libra-rdk.dtb imx95-phyflex-libra-rdk-peb-av-10.dtbo
 imx95-phyflex-libra-rdk-peb-av-10-ph128800t006-zhc01-dtbs += imx95-phyflex-libra-rdk.dtb \
 	imx95-phyflex-libra-rdk-peb-av-10-ph128800t006-zhc01.dtbo
+imx95-phyflex-libra-rdk-sfp-dtbs += imx95-phyflex-libra-rdk.dtb imx95-phyflex-libra-rdk-sfp.dtbo
 imx95-phyflex-libra-rdk-vm016-csi1-dtbs := imx95-phyflex-libra-rdk.dtb \
 			   imx95-phyflex-libra-rdk-vm016-csi1.dtbo
 imx95-phyflex-libra-rdk-vm016-fpdlink-port0-csi1-dtbs := imx95-phyflex-libra-rdk.dtb \
@@ -1568,6 +1569,7 @@ dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-lvds-ph128800t006-zhc01.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-neoisp.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-peb-av-10.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-peb-av-10-ph128800t006-zhc01.dtb
+dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-sfp.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-vm016-csi1.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-vm016-fpdlink-port0-csi1.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-vm016-fpdlink-port1-csi1.dtb
