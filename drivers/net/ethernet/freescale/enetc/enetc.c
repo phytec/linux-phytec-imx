@@ -2054,8 +2054,8 @@ static int enetc_clean_rx_ring_xdp(struct enetc_bdr *rx_ring,
 			tx_ring = priv->xdp_tx_ring[rx_ring->index];
 			enetc_tx_queue_lock(tx_ring, cpu);
 
-			if (unlikely(enetc_xdp_num_bd(rx_ring, orig_i, i) >
-				     max_txbd_num)) {
+			if (unlikely(test_bit(ENETC_TX_DOWN, &priv->flags) ||
+				     enetc_xdp_num_bd(rx_ring, orig_i, i) > max_txbd_num)) {
 				enetc_xdp_drop(rx_ring, orig_i, i);
 				tx_ring->stats.xdp_tx_drops++;
 				enetc_tx_queue_unlock(tx_ring);
@@ -2823,7 +2823,6 @@ static void enetc_disable_tx_bdrs(struct enetc_ndev_priv *priv)
 
 	for (i = 0; i < priv->num_tx_rings; i++)
 		enetc_disable_txbdr(hw, priv->tx_ring[i]);
-
 }
 
 static void enetc_wait_txbdr(struct enetc_hw *hw, struct enetc_bdr *tx_ring)
