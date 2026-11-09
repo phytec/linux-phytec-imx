@@ -319,7 +319,7 @@ static int fsb_s400_fuse_write(void *priv, unsigned int offset, void *val, size_
 }
 
 struct imx_fsb_s400_fuse *gfuse;
-static void imx_fsb_s400_fuse_fixup_cell_info(struct nvmem_device *nvmem,
+static void imx_fsb_s400_fuse_fixup_dt_cell_info(struct nvmem_device *nvmem,
 					      struct nvmem_cell_info *cell)
 {
 	cell->priv = gfuse;
@@ -327,7 +327,7 @@ static void imx_fsb_s400_fuse_fixup_cell_info(struct nvmem_device *nvmem,
 }
 
 static struct nvmem_layout imx_fsb_s400_fuse_layout = {
-	.fixup_cell_info = imx_fsb_s400_fuse_fixup_cell_info,
+	.fixup_dt_cell_info = imx_fsb_s400_fuse_fixup_dt_cell_info,
 };
 
 static int imx_fsb_s400_fuse_probe(struct platform_device *pdev)
