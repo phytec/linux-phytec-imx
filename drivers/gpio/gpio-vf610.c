@@ -131,7 +131,7 @@ static int vf610_gpio_direction_input(struct gpio_chip *chip, unsigned int gpio)
 		vf610_gpio_writel(val, port->gpio_base + GPIO_PDDR);
 	}
 
-	return pinctrl_gpio_direction_input(chip->base + gpio);
+	return pinctrl_gpio_direction_input(chip, gpio);
 }
 
 static int vf610_gpio_direction_output(struct gpio_chip *chip, unsigned int gpio,
@@ -149,7 +149,7 @@ static int vf610_gpio_direction_output(struct gpio_chip *chip, unsigned int gpio
 		vf610_gpio_writel(val, port->gpio_base + GPIO_PDDR);
 	}
 
-	return pinctrl_gpio_direction_output(chip->base + gpio);
+	return pinctrl_gpio_direction_output(chip, gpio);
 }
 
 static int vf610_gpio_get_direction(struct gpio_chip *gc, unsigned int gpio)
