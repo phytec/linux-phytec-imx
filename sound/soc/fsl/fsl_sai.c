@@ -480,6 +480,14 @@ static int fsl_sai_set_bclk(struct snd_soc_dai *dai, bool tx, u32 freq)
 		while (clk_rate >= 300*1000*1000 && clk_rate >= freq*2)
 			clk_rate /= 2;
 
+		/*
+		 * halve further until the clock tree (e.g. CCM max-rate
+		 * limits) can deliver the rate exactly
+		 */
+		while (clk_rate / 2 >= freq * 2 &&
+		       clk_round_rate(sai->mclk_clk[id], clk_rate) != clk_rate)
+			clk_rate /= 2;
+
 		ret = clk_set_rate(sai->mclk_clk[id], clk_rate);
 
 		if (ret != 0) {
@@ -488,6 +496,9 @@ static int fsl_sai_set_bclk(struct snd_soc_dai *dai, bool tx, u32 freq)
 				clk_rate);
 			continue;
 		}
+
+		/* use the rate actually set for the ratio/diff check below */
+		clk_rate = clk_get_rate(sai->mclk_clk[id]);
 
 		ratio = DIV_ROUND_CLOSEST(clk_rate, freq);
 		if (!ratio || ratio > 512)
