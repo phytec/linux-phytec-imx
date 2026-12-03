@@ -877,11 +877,7 @@ _GFPMapUser(gckALLOCATOR   Allocator,
     gcmkHEADER_ARG("Allocator=%p Mdl=%p Cacheable=%d", Allocator, Mdl, Cacheable);
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 4, 0)
-#if gcdANON_FILE_FOR_ALLOCATOR
-    userLogical = (gctPOINTER)vm_mmap(Allocator->anon_file,
-#    else
-    userLogical = (gctPOINTER)vm_mmap(NULL,
-#    endif
+    userLogical = (gctPOINTER)vm_mmap(gckOS_GetAllocatorMmapFile(Allocator),
                                       0L,
                                       Mdl->numPages * PAGE_SIZE, PROT_READ | PROT_WRITE,
                                       MAP_SHARED | MAP_NORESERVE,
