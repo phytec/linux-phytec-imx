@@ -302,11 +302,7 @@ reserved_mem_map_user(gckALLOCATOR   Allocator,
     gcmkHEADER_ARG("Allocator=%p Mdl=%p Cacheable=%d", Allocator, Mdl, Cacheable);
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 4, 0)
-#if gcdANON_FILE_FOR_ALLOCATOR
-    userLogical = (gctPOINTER)vm_mmap(Allocator->anon_file, 0L, res->size,
-#    else
-    userLogical = (gctPOINTER)vm_mmap(NULL, 0L, res->size,
-#    endif
+    userLogical = (gctPOINTER)vm_mmap(gckOS_GetAllocatorMmapFile(Allocator), 0L, res->size,
                                       PROT_READ | PROT_WRITE, MAP_SHARED | MAP_NORESERVE, 0);
 #else
     down_write(&current_mm_mmap_sem);

@@ -400,7 +400,7 @@ _CMAFSLMapUser(
     gcmkHEADER_ARG("Allocator=%p Mdl=%p Cacheable=%d", Allocator, Mdl, Cacheable);
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 4, 0)
-    userLogical = (gctPOINTER)vm_mmap(gcvNULL,
+    userLogical = (gctPOINTER)vm_mmap(gckOS_GetAllocatorMmapFile(Allocator),
                     0L,
                     Mdl->numPages * PAGE_SIZE,
                     PROT_READ | PROT_WRITE,

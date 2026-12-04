@@ -100,10 +100,15 @@ _AllocatorDebugfsCleanup(IN gckOS Os)
 /****************************************************************************
  *********************** Allocator management *******************************
  ****************************************************************************/
-#if gcdANON_FILE_FOR_ALLOCATOR
 static int
 tmp_mmap(struct file *fp, struct vm_area_struct *vma)
 {
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0)) || \
+    ((LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 26)) && defined(CONFIG_ANDROID))
+    vm_flags_set(vma, VM_IO | VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
+#else
+    vma->vm_flags |= VM_IO | VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP;
+#endif
     return 0;
 }
 
@@ -111,22 +116,20 @@ static const struct file_operations tmp_fops = {
     .mmap = tmp_mmap,
 };
 
-#endif
-
 gceSTATUS
 gckOS_ImportAllocators(gckOS Os)
 {
     gceSTATUS    status;
     gctUINT      i;
     gckALLOCATOR allocator;
-
-#if gcdANON_FILE_FOR_ALLOCATOR
     struct file *anon_file = gcvNULL;
-    gctINT32     ufd       = 0;
 
-    ufd       = anon_inode_getfd("[galcore]", &tmp_fops, gcvNULL, O_RDWR);
-    anon_file = fget(ufd);
-#endif
+    anon_file = anon_inode_getfile("[galcore]", &tmp_fops, gcvNULL, O_RDWR);
+    if (IS_ERR(anon_file)) {
+        gcmkPRINT("[" DEVICE_NAME "]: Can't create anon_file (%ld)",
+                  PTR_ERR(anon_file));
+        anon_file = gcvNULL;
+    }
 
     _AllocatorDebugfsInit(Os);
 
@@ -145,12 +148,13 @@ gckOS_ImportAllocators(gckOS Os)
             }
 
             allocator->name = allocatorArray[i].name;
-#if gcdANON_FILE_FOR_ALLOCATOR
-            allocator->anon_file = anon_file;
-#endif
+            allocator->anon_file = anon_file ? get_file(anon_file) : gcvNULL;
             list_add_tail(&allocator->link, &Os->allocatorList);
         }
     }
+
+    if (anon_file)
+        fput(anon_file);
 
 #if gcdDEBUG
     list_for_each_entry(allocator, &Os->allocatorList, link) {
@@ -171,6 +175,9 @@ gckOS_FreeAllocators(gckOS Os)
 
     list_for_each_entry_safe(allocator, temp, &Os->allocatorList, link) {
         list_del(&allocator->link);
+
+        if (allocator->anon_file)
+            fput(allocator->anon_file);
 
         /* Destroy allocator. */
         allocator->destructor(allocator);

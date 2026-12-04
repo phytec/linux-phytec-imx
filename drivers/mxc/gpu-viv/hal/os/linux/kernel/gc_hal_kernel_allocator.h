@@ -398,11 +398,22 @@ typedef struct _gcsALLOCATOR {
     void                    (*destructor)(struct _gcsALLOCATOR *Allocator);
 
     struct list_head        link;
-#if gcdANON_FILE_FOR_ALLOCATOR
-    /*Anonymous file for map to user. */
+    /* Anonymous file for map to user (e.g., when mlockall(MCL_FUTURE) is active). */
     struct file             *anon_file;
-#endif
 } gcsALLOCATOR;
+
+static inline struct file *
+gckOS_GetAllocatorMmapFile(IN gckALLOCATOR Allocator)
+{
+#if gcdANON_FILE_FOR_ALLOCATOR
+    return Allocator->anon_file;
+#else
+    if (current->mm && (READ_ONCE(current->mm->def_flags) & VM_LOCKED))
+        return Allocator->anon_file;
+
+    return gcvNULL;
+#endif
+}
 
 typedef struct _gcsALLOCATOR_DESC {
     /* Name of a allocator. */
