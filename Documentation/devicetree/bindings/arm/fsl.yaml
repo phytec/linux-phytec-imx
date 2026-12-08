@@ -1468,6 +1468,7 @@ properties:
         items:
           - enum:
               - phytec,imx95-phyflex-libra-rdk    # i.MX 95 phyFLEX Libra RDK
+              - phytec,imx95-phyflex-phyvip       # i.MX 95 phyFLEX phyVIP
           - const: phytec,imx95-phyflex-fpsc-g  # phyFLEX-i.MX 95 FPSC-Gamma
           - const: fsl,imx95
 
