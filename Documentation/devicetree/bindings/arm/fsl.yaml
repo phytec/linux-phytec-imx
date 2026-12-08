@@ -1464,11 +1464,11 @@ properties:
               - fsl,imx952-frdm           # i.MX952 FRDM Board
           - const: fsl,imx952
 
-      - description: PHYTEC i.MX 95 based Boards
+      - description: PHYTEC phyFLEX-i.MX95 FPSC-Gamma SoM based boards
         items:
           - enum:
-            - phytec,imx95-phyflex-libra-rdk    # Libra phyFLEX-i.MX 95 FPSC
-          - const: phytec,imx95-phyflex-fpsc-g  # phyFLEX-i.MX 95 FPSC
+              - phytec,imx95-phyflex-libra-rdk    # i.MX 95 phyFLEX Libra RDK
+          - const: phytec,imx95-phyflex-fpsc-g  # phyFLEX-i.MX 95 FPSC-Gamma
           - const: fsl,imx95
 
       - description: i.MXRT1050 based Boards
