@@ -1,0 +1,154 @@
+// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
+/*
+ * Copyright (C) 2026 PHYTEC Messtechnik GmbH
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/interrupt-controller/irq.h>
+#include "imx95-phyflex-fpsc-g-som.dtsi"
+
+/ {
+	compatible = "phytec,imx95-phyflex-phyvip",
+		     "phytec,imx95-phyflex-fpsc-g", "fsl,imx95";
+	model = "PHYTEC phyVIP phyFLEX-i.MX95 FPSC";
+
+	aliases {
+		rtc0 = &rv3028;
+		rtc1 = &scmi_bbm;
+	};
+
+	chosen {
+		stdout-path = &lpuart7;
+	};
+
+	reg_vcc_1v8: regulator-vcc-1v8 {
+		compatible = "regulator-fixed";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-max-microvolt = <1800000>;
+		regulator-min-microvolt = <1800000>;
+		regulator-name = "VCC_1V8";
+	};
+
+	reg_vcc_3v3: regulator-vcc-3v3 {
+		compatible = "regulator-fixed";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-max-microvolt = <3300000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-name = "VCC_3V3";
+	};
+
+	reg_vcc_5v: regulator-vcc-5v {
+		compatible = "regulator-fixed";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-max-microvolt = <5000000>;
+		regulator-min-microvolt = <5000000>;
+		regulator-name = "VCC_5V";
+	};
+};
+
+/* CSI1, CON1, FPSC I2C3 */
+&lpi2c3 {
+	status = "okay";
+
+	temp_sense1: temperature-sensor@48 {
+		compatible = "ti,tmp102";
+		reg = <0x48>;
+		vcc-supply = <&reg_vcc_1v8>;
+		#thermal-sensor-cells = <1>;
+		status = "disabled";
+	};
+
+	temp_sense2: temperature-sensor@49 {
+		compatible = "ti,tmp102";
+		reg = <0x49>;
+		vcc-supply = <&reg_vcc_1v8>;
+		#thermal-sensor-cells = <1>;
+		status = "disabled";
+	};
+};
+
+/* CSI2, FPSC I2C4 */
+&lpi2c4 {
+	status = "okay";
+
+	temp_sense3: temperature-sensor@48 {
+		compatible = "ti,tmp102";
+		reg = <0x48>;
+		vcc-supply = <&reg_vcc_1v8>;
+		#thermal-sensor-cells = <1>;
+		status = "disabled";
+	};
+
+	temp_sense4: temperature-sensor@49 {
+		compatible = "ti,tmp102";
+		reg = <0x49>;
+		vcc-supply = <&reg_vcc_1v8>;
+		#thermal-sensor-cells = <1>;
+		status = "disabled";
+	};
+};
+
+/* CON1, FPSC I2C2 */
+&lpi2c5 {
+	status = "okay";
+
+	/* Factory EEPROM */
+	eeprom@51 {
+		compatible = "atmel,24c32";
+		reg = <0x51>;
+		pagesize = <32>;
+		vcc-supply = <&reg_vcc_1v8>;
+	};
+};
+
+/* TPM2.0 */
+&lpspi3 {
+	num-cs = <1>;
+	assigned-clocks = <&scmi_clk IMX95_CLK_LPSPI3>;
+	assigned-clock-parents = <&scmi_clk IMX95_CLK_SYSPLL1_PFD0_DIV2>;
+	assigned-clock-rates = <50000000>;
+	status = "okay";
+
+	tpm@0 {
+		compatible = "infineon,slb9670", "tcg,tpm_tis-spi";
+		reg = <0>;
+		spi-max-frequency = <22500000>;
+	};
+};
+
+/* Used for M33 debug */
+&lpuart2 {
+	pinctrl-0 = <&pinctrl_lpuart2>;
+	pinctrl-names = "default";
+
+	status = "reserved";
+};
+
+/* Debug console */
+&lpuart7 {
+	status = "okay";
+};
+
+/* PCIE (AI Accelerator) */
+&pcie0 {
+	supports-clkreq;
+	status = "okay";
+};
+
+&scmi_iomuxc {
+	pinctrl_lpuart2: lpuart2grp { /* FPSC proprietary */
+		fsl,pins = <
+			IMX95_PAD_UART2_TXD__AONMIX_TOP_LPUART2_TX      0x31e
+			IMX95_PAD_UART2_RXD__AONMIX_TOP_LPUART2_RX      0x31e
+		>;
+	};
+};
+
+/* SD-Card */
+&usdhc2 {
+	status = "okay";
+};
