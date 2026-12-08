@@ -1569,6 +1569,14 @@ dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-vm020-fpdlink-port1-csi2.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-vm024-csi1.dtb
 dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-libra-rdk-vm024-csi2.dtb
 
+imx95-phyflex-phyvip-peb-b-006-dtbs := imx95-phyflex-phyvip.dtb \
+	imx95-phyflex-phyvip-peb-b-006.dtbo
+imx95-phyflex-phyvip-temperature-dtbs := imx95-phyflex-phyvip.dtb \
+	imx95-phyflex-phyvip-temperature.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-phyvip.dtb
+dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-phyvip-peb-b-006.dtb
+dtb-$(CONFIG_ARCH_MXC) += imx95-phyflex-phyvip-temperature.dtb
+
 imx8mm-kontron-dl-dtbs			:= imx8mm-kontron-bl.dtb imx8mm-kontron-dl.dtbo
 imx8mm-kontron-bl-lte-dtbs		:= imx8mm-kontron-bl.dtb imx8mm-kontron-bl-lte.dtbo
 
